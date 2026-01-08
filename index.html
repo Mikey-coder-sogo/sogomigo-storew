@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sogomigo Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f3;
+    margin: 0;
+}
+header {
+    background: linear-gradient(90deg, red, yellow, green, black);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+.logo {
+    width: 80px;
+    margin: auto;
+}
+.container {
+    max-width: 520px;
+    margin: auto;
+    padding: 20px;
+}
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.price {
+    color: green;
+    font-weight: bold;
+    font-size: 18px;
+}
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    background: #25D366;
+    color: white;
+    border: none;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+button.map {
+    background: #4285F4;
+}
+footer {
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+}
+.payment {
+    background: #fff3cd;
+    border-left: 5px solid orange;
+    padding: 15px;
+    border-radius: 8px;
+}
+</style>
+
+<script>
+function order(product, price) {
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let location = document.getElementById("location").value;
+    let qty = document.getElementById(product).value;
+
+    if (!name || !phone || !location || qty < 1) {
+        alert("Please fill all details correctly");
+        return;
+    }
+
+    let total = price * qty;
+
+    let message =
+        "🌿 NEW ORDER 🌿%0A" +
+        "Name: " + name + "%0A" +
+        "Phone: " + phone + "%0A" +
+        "Location: " + location + "%0A%0A" +
+        "Product: " + product + "%0A" +
+        "Quantity: " + qty + "%0A" +
+        "Total: KES " + total + "%0A%0A" +
+        "Payment: Pay then deliver";
+
+    window.location.href =
+        "https://wa.me/254702361606?text=" + message;
+}
+
+function openMap() {
+    let location = document.getElementById("location").value;
+    if (!location) {
+        alert("Enter delivery location first");
+        return;
+    }
+    window.open("https://www.google.com/maps/search/" + location);
+}
+</script>
+
+</head>
+<body>
+
+<header>
+    <!-- Marijuana Leaf Logo (SVG) -->
+    <svg class="logo" viewBox="0 0 100 100">
+        <path d="M50 5 L58 35 L85 25 L65 50 L90 60 L60 60 L70 90 L50 70 L30 90 L40 60 L10 60 L35 50 L15 25 L42 35 Z"
+              fill="green" stroke="black" stroke-width="3"/>
+    </svg>
+    <h1>Sogomigo Store</h1>
+    <p>Fast • Secure • Discreet</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Customer Details</h2>
+
+        <label>Full Name</label>
+        <input type="text" id="name">
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone">
+
+        <label>Delivery Location</label>
+        <input type="text" id="location" placeholder="Estate / Area">
+
+        <button class="map" onclick="openMap()">📍 Open Location on Google Maps</button>
+    </div>
+
+    <div class="card payment">
+        <h3>💳 Payment Instructions</h3>
+        <p><strong>Pay first, then we deliver.</strong></p>
+        <p>Payment details will be shared on WhatsApp after order.</p>
+    </div>
+
+    <div class="card">
+        <h2>Sogomigo</h2>
+        <p class="price">KES 80</p>
+        <label>Quantity</label>
+        <input type="number" id="Sogomigo" min="1" value="1">
+        <button onclick="order('Sogomigo', 80)">Order via WhatsApp</button>
+    </div>
+
+    <div class="card">
+        <h2>Sogosk</h2>
+        <p class="price">KES 130</p>
+        <label>Quantity</label>
+        <input type="number" id="Sogosk" min="1" value="1">
+        <button onclick="order('Sogosk', 130)">Order via WhatsApp</button>
+    </div>
+
+</div>
+
+<footer>
+    WhatsApp Orders: <strong>0702 361 606</strong>
+</footer>
+
+</body>
+</html>
